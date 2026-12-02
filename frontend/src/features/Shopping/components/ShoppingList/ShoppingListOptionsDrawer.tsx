@@ -24,9 +24,15 @@ export const ShoppingListOptionsDrawer = ({ opened, onClose, list, groupByCatego
             opened={opened}
             onClose={onClose}
             position="bottom"
-            radius="md"
+            radius="lg"
             title="List options"
             size={250}
+            styles={{
+                content: {
+                    borderBottomLeftRadius: 0,
+                    borderBottomRightRadius: 0,
+                },
+            }}
         >
             <div className="shopping-list-options-drawer--section">
                 <Switch

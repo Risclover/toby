@@ -55,3 +55,4 @@ export * from "./habitSlice";
 export * from "./noteSlice";
 export * from "./noteCategorySlice"
 export * from "./userSettingsSlice";
+export * from "./notificationSlice";

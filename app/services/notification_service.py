@@ -4,7 +4,7 @@ from app.extensions import db
 from app.models.notification import Notification, NotificationType
 
 BATCH_WINDOW_MINUTES = 15
-RETENTION_DAYS = 30
+RETENTION_DAYS = 60
 
 _OPPOSITE_PAIRS = [
     (NotificationType.TASK_ASSIGNED, NotificationType.TASK_UNASSIGNED),

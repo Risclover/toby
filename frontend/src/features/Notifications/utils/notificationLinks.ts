@@ -1,6 +1,6 @@
-import type { Notification, NotificationType } from "../notificationTypes";
+import type { NotificationItem, NotificationType } from "@/store";
 
-type LinkResolver = (n: Notification) => string | null;
+type LinkResolver = (n: NotificationItem) => string | null;
 
 // ---- BUILDERS ----
 
@@ -72,7 +72,7 @@ export const notificationLinks: Record<NotificationType, LinkResolver> = {
 
 // ---- LOOKUP ----
 
-export const getNotificationLink = (n: Notification): string | null => {
+export const getNotificationLink = (n: NotificationItem): string | null => {
     const resolve = notificationLinks[n.type];
     return resolve ? resolve(n) : null;
 };

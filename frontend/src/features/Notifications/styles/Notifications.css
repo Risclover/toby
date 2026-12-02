@@ -1,0 +1,14 @@
+.notifications-dropdown--header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.notifications-dropdown--header-right {
+    display: flex;
+    gap: .25rem;
+}
+
+.notification-container {
+    padding: .5rem 1rem;
+}

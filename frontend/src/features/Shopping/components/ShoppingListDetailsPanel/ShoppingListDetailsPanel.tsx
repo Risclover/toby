@@ -35,10 +35,10 @@ export const ShoppingListDetailsPanel = ({ item, list, opened, close }: Props) =
         <>
             <Drawer
                 position="bottom"
-                radius="md"
+                radius="lg"
                 opened={opened}
                 onClose={handleClose}
-                title="Item Details"
+                title="Item details"
                 size={600}
                 styles={{
                     body: {

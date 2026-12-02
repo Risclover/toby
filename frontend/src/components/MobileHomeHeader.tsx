@@ -7,6 +7,7 @@ import { useAuthenticateQuery } from '@/store/authSlice';
 import GroupAddRoundedIcon from '@mui/icons-material/GroupAddRounded';
 import { Avatar } from '@mantine/core';
 import { useGetUserQuery } from '@/store';
+import { NotificationsBell } from '@/features/Notifications/components/NotificationsBell';
 
 export const MobileHomeHeader = () => {
     const navigate = useNavigate();
@@ -27,7 +28,8 @@ export const MobileHomeHeader = () => {
 
                     {/* Daily check-in button */}
                     <HowToRegRoundedIcon />
-                    <GroupAddRoundedIcon />
+                    {/** NOTIFICATION BELL */}
+                    <NotificationsBell />
                 </div>
 
                 {/* Separator */}

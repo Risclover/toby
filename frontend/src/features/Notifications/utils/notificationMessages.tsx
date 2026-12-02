@@ -1,29 +1,29 @@
+import type { NotificationItem, NotificationType } from "@/store";
 import type { ReactNode } from "react";
-import type { Notification, NotificationType } from "../notificationTypes";
 
 // ---- HELPERS ----
 
 const bold = (text: string) => <strong style={{ fontWeight: 500 }}>{text}</strong>;
 
 // Actor is null when the person is gone (SET NULL on delete)
-const who = (n: Notification) => bold(n.actor?.displayName ?? "A former member");
+const who = (n: NotificationItem) => bold(n.actor?.displayName ?? "A former member");
 
 // Household events may carry the person in the label rather than the actor
-const person = (n: Notification) => bold(n.actor?.displayName ?? n.entityLabel ?? "A former member");
+const person = (n: NotificationItem) => bold(n.actor?.displayName ?? n.entityLabel ?? "A former member");
 
-const label = (n: Notification, fallback: string) => bold(n.entityLabel ?? fallback);
+const label = (n: NotificationItem, fallback: string) => bold(n.entityLabel ?? fallback);
 
 
 // ---- BUILDERS ----
 
 // "Sam assigned you to Dishes"  /  "Sam assigned you to 3 tasks"
-const itemMessage = (verb: string, noun: string) => (n: Notification): ReactNode =>
+const itemMessage = (verb: string, noun: string) => (n: NotificationItem): ReactNode =>
     n.count > 1
         ? <>{who(n)} {verb} {n.count} {noun}s</>
         : <>{who(n)} {verb} {label(n, `a ${noun}`)}</>;
 
 // "Sara edited your announcement “Trash day…”"  /  "Sara deleted 3 of your announcements"
-const announcementMessage = (verb: string) => (n: Notification): ReactNode =>
+const announcementMessage = (verb: string) => (n: NotificationItem): ReactNode =>
     n.count > 1
         ? <>{who(n)} {verb} {n.count} of your announcements</>
         : <>{who(n)} {verb} your announcement “{label(n, "an announcement")}”</>;
@@ -31,7 +31,7 @@ const announcementMessage = (verb: string) => (n: Notification): ReactNode =>
 
 // ---- MESSAGES ----
 
-export const notificationMessages: Record<NotificationType, (n: Notification) => ReactNode> = {
+export const notificationMessages: Record<NotificationType, (n: NotificationItem) => ReactNode> = {
     // Tasks
     task_assigned: itemMessage("assigned you to", "task"),
     task_unassigned: itemMessage("unassigned you from", "task"),
@@ -86,7 +86,7 @@ export const notificationMessages: Record<NotificationType, (n: Notification) =>
 // ---- LOOKUP ----
 
 // The only generic text: a safety net if the server sends a type this client doesn't know yet
-export const getNotificationMessage = (n: Notification): ReactNode => {
+export const getNotificationMessage = (n: NotificationItem): ReactNode => {
     const render = notificationMessages[n.type];
     return render ? render(n) : "You have a new notification";
 };

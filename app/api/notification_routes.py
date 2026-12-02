@@ -11,7 +11,7 @@ notification_routes = Blueprint("notifications", __name__)
 
 DEFAULT_LIMIT = 20
 MAX_LIMIT = 100
-UNSEEN_CAP = 21  # one past the 20 the bell shows, so the frontend can render "20+"
+BADGE_CAP = 21  # one past the 20 a badge shows, so the frontend can render "20+"
 
 
 def _encode_cursor(notification):
@@ -26,6 +26,11 @@ def _decode_cursor(cursor):
     return datetime.fromisoformat(created_at), int(notification_id)
 
 
+def _is_true(value):
+    """Query-string flag: "true" or "1" (any case) is true, anything else, or missing, is false."""
+    return (value or "").lower() in ("true", "1")
+
+
 def _get_my_notification(notification_id):
     """The notification, only if it belongs to the current user."""
     return Notification.query.filter_by(
@@ -33,9 +38,21 @@ def _get_my_notification(notification_id):
     ).first()
 
 
+def _my_unread():
+    """The current user's unread notifications, as a query to build on."""
+    return Notification.query.filter(
+        Notification.recipient_id == current_user.id,
+        Notification.read_at.is_(None),
+    )
+
+
 @notification_routes.route("", methods=["GET"])
 @login_required
 def get_notifications():
+    """A page of the current user's notifications, newest first.
+
+    ?unread=true limits the list to unread ones. Pagination works the same either way.
+    """
     NotificationService.prune_read(current_user.id)
     db.session.commit()
 
@@ -48,6 +65,9 @@ def get_notifications():
         .filter_by(recipient_id=current_user.id)
         .order_by(Notification.created_at.desc(), Notification.id.desc())
     )
+
+    if _is_true(request.args.get("unread")):
+        query = query.filter(Notification.read_at.is_(None))
 
     if cursor:
         try:
@@ -70,16 +90,22 @@ def get_notifications():
 @notification_routes.route("/unseen-count", methods=["GET"])
 @login_required
 def get_unseen_count():
-    query = Notification.query.filter(
-        Notification.recipient_id == current_user.id,
-        Notification.read_at.is_(None),
-    )
+    """For the bell: unread notifications that arrived since the list was last opened."""
+    query = _my_unread()
 
     last_seen = current_user.notifications_last_seen_at
     if last_seen is not None:
         query = query.filter(Notification.created_at > last_seen)
 
-    count = query.limit(UNSEEN_CAP).count()
+    count = query.limit(BADGE_CAP).count()
+    return jsonify({"count": count}), 200
+
+
+@notification_routes.route("/unread-count", methods=["GET"])
+@login_required
+def get_unread_count():
+    """For the Unread tab: every unread notification, whether or not the list was opened."""
+    count = _my_unread().limit(BADGE_CAP).count()
     return jsonify({"count": count}), 200
 
 
@@ -99,7 +125,7 @@ def mark_read(notification_id):
     if notification is None:
         return jsonify({"error": "Notification not found"}), 404
 
-    if notification.read_at is None:  
+    if notification.read_at is None:
         notification.read_at = datetime.now(timezone.utc)
         db.session.commit()
     return jsonify(notification.to_dict()), 200
@@ -121,11 +147,7 @@ def mark_unread(notification_id):
 @login_required
 def mark_all_read():
     updated = (
-        Notification.query
-        .filter(
-            Notification.recipient_id == current_user.id,
-            Notification.read_at.is_(None),
-        )
+        _my_unread()
         .update({"read_at": datetime.now(timezone.utc)}, synchronize_session=False)
     )
     db.session.commit()
