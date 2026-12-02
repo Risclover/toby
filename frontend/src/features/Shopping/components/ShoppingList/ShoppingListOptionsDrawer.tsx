@@ -86,7 +86,7 @@ export const ShoppingListOptionsDrawer = ({ opened, onClose, list, groupByCatego
                                     justifyContent: "space-between",
                                     height: "100%",
                                     padding: ".25rem .25rem",
-                                    fontFamily: "var(--font-family-sora)"
+                                    fontFamily: "var(--font-family-main)"
                                 },
                                 body: {
                                     width: "100%",

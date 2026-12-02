@@ -20,7 +20,7 @@ const label = (n: NotificationItem, fallback: string) => bold(n.entityLabel ?? f
 const itemMessage = (verb: string, noun: string) => (n: NotificationItem): ReactNode =>
     n.count > 1
         ? <>{who(n)} {verb} {n.count} {noun}s</>
-        : <>{who(n)} {verb} {label(n, `a ${noun}`)}</>;
+        : <>{who(n)} {verb} <span style={{ color: "var(--mantine-color-black-6)" }}>{label(n, `a ${noun}`)}</span></>;
 
 // "Sara edited your announcement “Trash day…”"  /  "Sara deleted 3 of your announcements"
 const announcementMessage = (verb: string) => (n: NotificationItem): ReactNode =>
@@ -33,20 +33,20 @@ const announcementMessage = (verb: string) => (n: NotificationItem): ReactNode =
 
 export const notificationMessages: Record<NotificationType, (n: NotificationItem) => ReactNode> = {
     // Tasks
-    task_assigned: itemMessage("assigned you to", "task"),
-    task_unassigned: itemMessage("unassigned you from", "task"),
-    task_self_unassigned: itemMessage("unassigned themselves from", "task"),
-    task_changed: itemMessage("edited", "task"),
-    task_deleted: itemMessage("deleted", "task"),
-    task_completed: itemMessage("completed", "task"),
-    task_reopened: itemMessage("reopened", "task"),
+    task_assigned: itemMessage("assigned you to a task:", "task"),
+    task_unassigned: itemMessage("unassigned you from a task:", "task"),
+    task_self_unassigned: itemMessage("unassigned themselves from a task:", "task"),
+    task_changed: itemMessage("edited a task:", "task"),
+    task_deleted: itemMessage("deleted a task:", "task"),
+    task_completed: itemMessage("completed a task:", "task"),
+    task_reopened: itemMessage("reopened a task:", "task"),
 
     // Tasklists
-    tasklist_assigned: itemMessage("added you to", "task list"),
-    tasklist_unassigned: itemMessage("removed you from", "task list"),
-    tasklist_self_unassigned: itemMessage("unassigned themselves from", "task list"),
-    tasklist_changed: itemMessage("edited", "task list"),
-    tasklist_deleted: itemMessage("deleted", "task list"),
+    tasklist_assigned: itemMessage("added you to a task list:", "task list"),
+    tasklist_unassigned: itemMessage("removed you from a task list:", "task list"),
+    tasklist_self_unassigned: itemMessage("unassigned themselves from a task list:", "task list"),
+    tasklist_changed: itemMessage("edited a task list:", "task list"),
+    tasklist_deleted: itemMessage("deleted a task list:", "task list"),
 
     // Shopping lists
     shopping_list_assigned: itemMessage("added you to", "shopping list"),
@@ -56,11 +56,11 @@ export const notificationMessages: Record<NotificationType, (n: NotificationItem
     shopping_list_deleted: itemMessage("deleted", "shopping list"),
 
     // Events
-    event_assigned: itemMessage("added you to", "event"),
-    event_unassigned: itemMessage("removed you from", "event"),
-    event_self_unassigned: itemMessage("unassigned themselves from", "event"),
-    event_changed: itemMessage("edited", "event"),
-    event_deleted: itemMessage("deleted", "event"),
+    event_assigned: itemMessage("added you to an event:", "event"),
+    event_unassigned: itemMessage("removed you from an event:", "event"),
+    event_self_unassigned: itemMessage("unassigned themselves from an event:", "event"),
+    event_changed: itemMessage("edited an event:", "event"),
+    event_deleted: itemMessage("deleted an event:", "event"),
 
     // Reminders
     reminder_assigned: (n) =>

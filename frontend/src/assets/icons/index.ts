@@ -17,3 +17,5 @@ export { StatsIcon } from "./StatsIcon";
 export { PlusIcon } from "./PlusIcon";
 export { ClockIcon } from "./ClockIcon"
 export { PencilIcon } from "./PencilIcon"
+export { MarkAllReadIcon } from "./MarkAllReadIcon"
+export { SettingsIcon } from "./SettingsIcon"

@@ -97,7 +97,7 @@
     padding: .5rem;
     cursor: pointer;
     border-radius: .5rem;
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
 }
 
 .manage-category-item {

@@ -1,13 +1,14 @@
-import { useGetNotificationsQuery } from "@/store";
-import { getNotificationMessage } from "../../utils/notificationMessages";
 import { Notification } from "./Notification";
+import { useGetNotificationsQuery } from "@/store";
 
 export const NotificationsUnreadList = () => {
     const { data: unreadNotifications } = useGetNotificationsQuery({ unread: true });
 
     return (
-        <div>
-            {unreadNotifications?.items.map(notification => <Notification notification={notification} />)}
+        <div className="notifications--container">
+            {unreadNotifications?.items.map(notification =>
+                <Notification key={notification.id} notification={notification} />
+            )}
         </div>
     )
 }

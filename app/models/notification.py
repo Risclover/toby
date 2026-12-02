@@ -82,7 +82,7 @@ class Notification(db.Model):
     household_id = db.Column(db.Integer, db.ForeignKey("households.id", ondelete="CASCADE"), nullable=False)
     actor_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     type = db.Column(SAEnum(NotificationType, native_enum=False, length=32), nullable=False)
-
+    
     entity_id = db.Column(db.Integer, nullable=True)
     entity_type = db.Column(SAEnum(NotificationEntity, native_enum=False, length=16), nullable=True)
     entity_label = db.Column(db.String(255), nullable=True)
@@ -112,6 +112,7 @@ class Notification(db.Model):
                 "id": self.actor.id,
                 "displayName": self.actor.display_name,
                 "profileImg": self.actor.profile_img,
+                "timezone": self.actor.timezone,
             }
             if self.actor
             else None  # frontend shows Toby / "a former member"

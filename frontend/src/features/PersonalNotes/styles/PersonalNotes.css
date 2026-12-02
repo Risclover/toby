@@ -488,7 +488,7 @@
 
 .notes-filter-section-body--label {
     font-size: var(--text-sm);
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
     font-weight: 400;
 }
 
@@ -606,7 +606,7 @@
     min-height: 0;
     padding: 1rem;
     padding-bottom: .25rem;
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
 }
 
 
@@ -673,7 +673,7 @@
 
 .notes-options-drawer-btn--title {
     font-weight: 500;
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
     font-size: var(--text-sm);
     color: var(--mantine-color-dark-7);
     line-height: 1.2;
@@ -683,7 +683,7 @@
     font-weight: 500;
     color: var(--primary);
     font-size: var(--text-sm);
-    font-family: var(--font-family-sora)
+    font-family: var(--font-family-main)
 }
 
 .notes-options-drawer-btn--right svg {
@@ -762,7 +762,7 @@
 
 .filter-drawer-collapse-title--label {
     font-weight: 500;
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
     font-size: var(--text-sm);
     color: var(--mantine-color-dark-7);
     /* line-height: 1.2; */
@@ -773,7 +773,7 @@
     align-items: center;
     gap: .5rem;
     font-weight: 500;
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
     font-size: var(--text-sm);
     color: var(--primary);
     text-transform: capitalize;
@@ -798,7 +798,7 @@
 
 .personal-notes-filter-drawer-section--header {
     padding: 1rem 0;
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
 }
 
 .personal-notes-filter-drawer-section:first-child .personal-notes-filter-drawer-section--header {
@@ -839,13 +839,13 @@
 .notes-view-selector-label {
     font-weight: 400;
     font-size: var(--text-sm);
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
     margin-top: 1px;
     line-height: 1.2;
 }
 
 .favorites-filter-section-body {
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
     font-size: var(--text-sm);
     display: flex;
     align-items: center;

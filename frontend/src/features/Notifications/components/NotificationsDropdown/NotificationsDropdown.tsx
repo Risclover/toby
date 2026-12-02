@@ -1,4 +1,4 @@
-import { Badge, Indicator, Popover, Tabs } from "@mantine/core";
+import { Badge, Popover, Tabs } from "@mantine/core";
 import { NotificationsDropdownHeader } from "./NotificationsDropdownHeader";
 import { NotificationsDropdownFooter } from "./NotificationsDropdownFooter";
 import { NotificationsAllList } from "./NotificationsAllList";
@@ -10,7 +10,7 @@ export const NotificationsDropdown = () => {
     const count = unreadCount?.count ?? 0;
 
     return (
-        <Popover.Dropdown w={400}>
+        <Popover.Dropdown w={400} mah={600} style={{ overflowY: "auto" }}>
             <NotificationsDropdownHeader />
             <Tabs defaultValue="unread" color="var(--primary)" radius="sm">
                 <Tabs.List>
@@ -19,7 +19,15 @@ export const NotificationsDropdown = () => {
                         value="unread"
                         rightSection={
                             count > 0 && (
-                                <Badge ml="-5px" size="sm" fz={12} color="gray.2" fw={500} autoContrast style={{ cursor: "pointer" }}>
+                                <Badge
+                                    ml="-5px"
+                                    size="sm"
+                                    fz={12}
+                                    color="gray.1"
+                                    fw={500}
+                                    autoContrast
+                                    style={{ cursor: "pointer" }}
+                                >
                                     {count > 20 ? "20+" : count}
                                 </Badge>
                             )
@@ -27,10 +35,10 @@ export const NotificationsDropdown = () => {
                         Unread
                     </Tabs.Tab>
                 </Tabs.List>
-                <Tabs.Panel value="all">
+                <Tabs.Panel value="all" pt={10}>
                     <NotificationsAllList />
                 </Tabs.Panel>
-                <Tabs.Panel value="unread">
+                <Tabs.Panel value="unread" pt={10}>
                     <NotificationsUnreadList />
                 </Tabs.Panel>
             </Tabs>

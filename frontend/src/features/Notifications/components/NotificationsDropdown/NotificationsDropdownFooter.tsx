@@ -1,7 +1,10 @@
+import { Button } from "@mantine/core";
+
+
 export const NotificationsDropdownFooter = () => {
     return (
         <div className="notifications-dropdown--footer">
-            <a href="/notifications" className="notifications-dropdown--footer-link">View all</a>
+            <Button mt=".5rem" color="var(--primary)" w="100%">View all</Button>
         </div>
     )
 }

@@ -86,7 +86,7 @@
 
 .mantine-Notification-description,
 .mantine-Notification-title {
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
 }
 
 /* .mantine-TextInput-input {

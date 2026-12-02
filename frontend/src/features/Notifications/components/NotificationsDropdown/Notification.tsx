@@ -1,14 +1,67 @@
-import type { NotificationItem } from "@/store";
-import { getNotificationMessage } from "../../utils/notificationMessages";
+import { Tooltip, Text, Avatar } from "@mantine/core";
+import { type NotificationItem, useAuthenticateQuery } from "@/store";
+import { getNotificationMessage, formatTimeAgo } from "../../utils";
+
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+import advancedFormat from "dayjs/plugin/advancedFormat";
+import { getNotificationCategory, getNotificationCategoryLabel } from "../../utils/notificationCategories";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+dayjs.extend(advancedFormat);
 
 type Props = {
     notification: NotificationItem;
 }
 
 export const Notification = ({ notification }: Props) => {
+    const { data: currentUser } = useAuthenticateQuery();
+    console.log('notification:', notification)
+
     return (
-        <div className="notification-container">
-            {getNotificationMessage(notification)}
+        <div className="notification--container">
+            <div className="notification--actor-avatar">
+                {notification.actor?.profileImg
+                    ? <Avatar src={notification.actor.profileImg} size={30} mr=".5rem" />
+                    : <Avatar color="initials" name={notification.actor?.displayName} />
+                }
+            </div>
+            <div className="notification--header-text">
+                <div className="notification--message">
+                    <Text lh={1.2} w="fit-content" size="sm" fw={400} ff="var(--font-family-main)">
+                        {getNotificationMessage(notification)}
+                    </Text>
+                </div>
+
+                <div className="notification--timestamp-container">
+                    <Tooltip
+                        position="top-start"
+                        fz={12}
+                        offset={-1}
+                        arrowOffset={20}
+                        openDelay={600}
+                        label={
+                            dayjs(notification.createdAt)
+                                .utc(currentUser.timezone)
+                                .format("dddd, MMMM D, YYYY [at] h:mm:ss A z")
+                        }
+                        withArrow>
+                        <Text mt=".25rem" w="fit-content" size="13px" c="dimmed" fw={400} ff="var(--font-family-main)">
+                            <span className="notification--timestamp">
+                                {formatTimeAgo(notification.createdAt)}
+                            </span>
+                            <span className="notification--timestamp-dot">
+                                •
+                            </span>
+                            <span className="notification--category">
+                                {getNotificationCategoryLabel(notification)}
+                            </span>
+                        </Text>
+                    </Tooltip>
+                </div>
+            </div>
         </div>
     )
 }

@@ -50,7 +50,7 @@ export const PersonalNotesSortDrawer = ({ stack, drawerProps, sort, onSortChange
                                         justifyContent: "space-between",
                                         height: "100%",
                                         padding: ".5rem .25rem",
-                                        fontFamily: "var(--font-family-sora)"
+                                        fontFamily: "var(--font-family-main)"
                                     },
                                     body: {
                                         width: "100%",

@@ -81,7 +81,7 @@
 
     --tasklist-color: #15aabf;
 
-    --font-family-sora: "Commissioner", sans-serif;
+    --font-family-main: "Commissioner", sans-serif;
     --font-family-jetbrains: "JetBrains Mono", sans-serif;
     --font-family-condensed: "Roboto Condensed", sans-serif;
 }
@@ -447,7 +447,7 @@ form {
     align-items: center;
     justify-content: space-between;
     padding: 0.75rem 0.875rem;
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
     text-transform: uppercase;
     font-size: var(--text-xs);
     font-weight: 600;
@@ -470,7 +470,7 @@ form {
 .homepage-collapse-card-body {
     transition: max-height 0.3s ease, opacity 0.2s ease;
     font-size: var(--text-xs);
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
 }
 
 .homepage-collapse-card-title-dot {

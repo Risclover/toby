@@ -111,7 +111,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 0.75rem 0.875rem;
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
     text-transform: uppercase;
     font-size: var(--text-xs);
     font-weight: 600;

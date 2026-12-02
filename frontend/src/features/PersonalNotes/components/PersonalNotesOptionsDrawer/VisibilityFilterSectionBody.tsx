@@ -24,7 +24,7 @@ export const VisibilityFilterSectionBody = ({ options }: Props) => {
                 styles={{
                     label: {
                         padding: ".25rem 1.25rem",
-                        fontFamily: "var(--font-family-sora)",
+                        fontFamily: "var(--font-family-main)",
                         fontSize: "14px",
                     }
                 }}

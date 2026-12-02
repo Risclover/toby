@@ -118,7 +118,7 @@
     /* align-items: baseline; */
     justify-content: space-between;
     padding: .5rem 0;
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
     gap: 1rem;
     border-bottom: 1px solid var(--mantine-color-gray-1);
     padding: .5rem 1rem;
@@ -174,7 +174,7 @@
 }
 
 .user-stats-drawer .mantine-Drawer-body {
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
     /* background: #fcfcfc; */
 }
 

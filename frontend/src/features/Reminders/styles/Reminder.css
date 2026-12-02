@@ -94,7 +94,7 @@
     font-size: 13px;
     color: black;
     font-weight: 600;
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
     margin-bottom: 0.15rem;
 
 }
@@ -129,7 +129,7 @@
 
 .notice-board-reminder-body {
     font-size: var(--text-sm);
-    font-family: var(--font-family-sora);
+    font-family: var(--font-family-main);
     font-weight: 400;
     color: var(--mantine-color-dark-7);
     word-break: break-word;

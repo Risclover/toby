@@ -24,7 +24,7 @@ export const renderEventBody: NonNullable<ScheduleProps["renderEventBody"]> = (e
                 whiteSpace: "nowrap",
                 fontSize: "12px",
                 fontWeight: 500,
-                fontFamily: "var(--font-family-sora)",
+                fontFamily: "var(--font-family-main)",
                 height: "100%",
             }}
         >

@@ -9,6 +9,22 @@
     gap: .25rem;
 }
 
-.notification-container {
-    padding: .5rem 1rem;
+.notification--container {
+    padding: .5rem .25rem;
+    display: flex;
+    cursor: pointer;
+    border-radius: .5rem;
+}
+
+.notification--container:hover {
+    background: #f3f4ff;
+}
+
+.notification--timestamp-dot {
+    margin: 0 .25rem;
+}
+
+.notification--header-text {
+    display: flex;
+    flex-direction: column;
 }

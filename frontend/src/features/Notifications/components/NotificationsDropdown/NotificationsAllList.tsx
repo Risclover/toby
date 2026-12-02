@@ -1,12 +1,15 @@
 import { useGetNotificationsQuery } from "@/store";
-import { getNotificationMessage } from "../../utils/notificationMessages";
+import { getNotificationMessage } from "../../utils";
+import { Notification } from "./Notification";
 
 export const NotificationsAllList = () => {
     const { data: notifications } = useGetNotificationsQuery();
-    console.log('notifications:', notifications);
+
     return (
         <div>
-            {notifications?.items.map(notification => <div>{getNotificationMessage(notification)}</div>)}
+            {notifications?.items.map(notification =>
+                <Notification key={notification.id} notification={notification} />
+            )}
         </div>
     )
 }

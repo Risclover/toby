@@ -42,7 +42,7 @@ export const CategoryFilterSectionBody = () => {
                         <Chip
                             styles={{
                                 label: {
-                                    fontFamily: "var(--font-family-sora)",
+                                    fontFamily: "var(--font-family-main)",
                                     fontSize: "13px",
                                     color: filters.categoryIds.includes(cat.id)
                                         ? getContrastTextColor(cat.color)
