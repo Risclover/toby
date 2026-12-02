@@ -145,6 +145,7 @@ def add_task(id):
         is_important=data.get("isImportant", False),
         due_date=due_date_utc,
         assigned_to_id=assigned_to_id,
+        assigned_by_id=current_user.id if assigned_to_id is not None else None,
         list_id=id,
         sort_index=new_sort_index,
     )
@@ -327,7 +328,7 @@ def duplicate_list(id):
         if not original_list.has_access(current_user):
             return jsonify({"error": "Access denied"}), 403
 
-        new_list = original_list.duplicate()
+        new_list = original_list.duplicate(creator_id=current_user.id)
         db.session.flush()
 
         ActivityService.record(

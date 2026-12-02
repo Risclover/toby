@@ -82,6 +82,7 @@ def update_task_status(id):
 def update_task(id):
     task = Task.query.get_or_404(id)
     old_assignee_id = task.assigned_to_id
+    old_assigned_by_id = task.assigned_by_id
     old_status = task.status
     old_content = (task.title, task.description, task.notes, task.due_date)
 
@@ -129,10 +130,11 @@ def update_task(id):
     create_task_due_reminders(task)
 
     if task.assigned_to_id != old_assignee_id:
+        task.assigned_by_id = current_user.id if task.assigned_to_id is not None else None
         if old_assignee_id is not None:
             notify_task_unassigned(task, old_assignee_id, current_user)
             if old_assignee_id == current_user.id:
-                notify_task_self_unassigned(task, current_user)
+                notify_task_self_unassigned(task, current_user, old_assigned_by_id)
         notify_task_assigned(task, current_user)
 
     if (task.title, task.description, task.notes, task.due_date) != old_content:

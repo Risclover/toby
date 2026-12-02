@@ -15,6 +15,7 @@ class Task(db.Model):
     is_important=db.Column(db.Boolean, default=False)
     due_date=db.Column(db.Date, nullable=True)
     assigned_to_id=db.Column(db.Integer, db.ForeignKey("users.id"), nullable=True)
+    assigned_by_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="SET NULL", name="fk_tasks_assigned_by_id"), nullable=True)
     completed_by_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=True)
     sort_index = db.Column(db.Integer, nullable=False, default=0)
     notes = db.Column(db.Text, nullable=True)
@@ -50,6 +51,7 @@ class Task(db.Model):
             "isImportant": self.is_important,
             "dueDate": self.due_date.isoformat() if self.due_date else None,
             "assignedToId": self.assigned_to_id,
+            "assignedById": self.assigned_by_id,
             "notes": self.notes,
             "sortIndex": self.sort_index,
             "createdAt": utc_datetime_to_local(current_user, self.created_at).isoformat() if self.created_at else None,

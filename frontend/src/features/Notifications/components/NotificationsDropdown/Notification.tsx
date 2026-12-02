@@ -1,12 +1,13 @@
 import { Tooltip, Text, Avatar } from "@mantine/core";
 import { type NotificationItem, useAuthenticateQuery } from "@/store";
-import { getNotificationMessage, formatTimeAgo } from "../../utils";
+import { getNotificationMessage, formatTimeAgo, getNotificationLink } from "../../utils";
 
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import advancedFormat from "dayjs/plugin/advancedFormat";
 import { getNotificationCategory, getNotificationCategoryLabel } from "../../utils/notificationCategories";
+import { useNavigate } from "react-router-dom";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -17,11 +18,12 @@ type Props = {
 }
 
 export const Notification = ({ notification }: Props) => {
+    const navigate = useNavigate();
     const { data: currentUser } = useAuthenticateQuery();
-    console.log('notification:', notification)
+    const link = getNotificationLink(notification);
 
     return (
-        <div className="notification--container">
+        <div className="notification--container" onClick={() => { if (link) navigate(link); }}>
             <div className="notification--actor-avatar">
                 {notification.actor?.profileImg
                     ? <Avatar src={notification.actor.profileImg} size={30} mr=".5rem" />

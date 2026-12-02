@@ -43,10 +43,16 @@ def notify_task_unassigned(task, old_assignee_id, actor):
     )
 
 
-def notify_task_self_unassigned(task, actor):
-    """Tell the creator that the assignee took themselves off the task."""
+def notify_task_self_unassigned(task, actor, assigner_id=None):
+    """Tell whoever assigned the task that the assignee took themselves off.
+
+    Pass the assigner as it was BEFORE this change. Falls back to the creator when
+    the assigner isn't known (tasks assigned before assigned_by_id existed, or an
+    assigner who has since been deleted).
+    """
+    recipient_id = assigner_id if assigner_id is not None else task.creator_id
     return _notify_task(
-        NotificationType.TASK_SELF_UNASSIGNED, task, actor, [task.creator_id], "task-self-unassigned"
+        NotificationType.TASK_SELF_UNASSIGNED, task, actor, [recipient_id], "task-self-unassigned"
     )
 
 

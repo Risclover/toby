@@ -155,15 +155,20 @@ class Tasklist(db.Model):
             return True
         return self.household.admin_id == user.id and self.has_access(user)
 
-    def duplicate(self, mode: DuplicateMode = DuplicateMode.ALL_PRESERVE):
+    def duplicate(self, mode: DuplicateMode = DuplicateMode.ALL_PRESERVE, *, creator_id=None):
         """
-        Create a copy of this list based on the selected mode [memory:1].
-        
+        Create a copy of this list based on the selected mode.
+
         Args:
-            mode (DuplicateMode): 
+            mode (DuplicateMode):
                 - ONLY_UNCOMPLETE: Copy only uncompleted tasks.
                 - ALL_PRESERVE: Copy all tasks, keeping their completion status.
                 - ALL_RESET: Copy all tasks, but mark them all as uncompleted.
+            creator_id: Who owns the copy, normally whoever duplicated it.
+                Defaults to this list's creator.
+
+        Tasks are copied column by column, so new Task columns are copied too
+        (assignee, assigner, notes...) unless they're excluded below.
         """
         duplicate = Tasklist(
             title=f"{self.title} (Copy)",
@@ -174,7 +179,7 @@ class Tasklist(db.Model):
             new_item_position=self.new_item_position,
             default_sort_order=self.default_sort_order,
             default_filters=deepcopy(self.default_filters) if self.default_filters else None,
-            creator_id=self.creator_id,
+            creator_id=creator_id or self.creator_id,
             household_id=self.household_id,
             all_members=self.all_members,
         )
@@ -193,9 +198,8 @@ class Tasklist(db.Model):
 
         # Duplicate tasks
         for task in self.tasks:
-            # 1. Handle "only uncomplete tasks"
-            # Note: Verify your Task model uses 'is_complete'. If it uses 'status' or 'completed', update below.
-            if mode == DuplicateMode.ONLY_UNCOMPLETE and getattr(task, 'is_complete', False):
+            is_completed = task.status == "completed"
+            if mode == DuplicateMode.ONLY_UNCOMPLETE and is_completed:
                 continue
 
             new_task = Task()
@@ -203,15 +207,15 @@ class Tasklist(db.Model):
                 if col.key in {"id", "created_at", "updated_at", "list_id"}:
                     continue
                 setattr(new_task, col.key, getattr(task, col.key))
-            
-            # 2. Handle "all tasks, without completed status"
-            if mode == DuplicateMode.ALL_RESET:
-                if hasattr(new_task, 'is_complete'):
-                    new_task.is_complete = False
-            
+
+            if mode == DuplicateMode.ALL_RESET and is_completed:
+                new_task.status = "pending"
+                new_task.completed_at = None
+                new_task.completed_by_id = None
+
             new_task.list_id = duplicate.id
             db.session.add(new_task)
-        
+
         return duplicate
 
     def to_dict(self):
