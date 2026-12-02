@@ -8,11 +8,16 @@ from app.models import User, Household, ShoppingList, assign_user_color
 from app.extensions import db
 from app.forms import LoginForm
 from app.helpers import validation_errors_to_error_messages
+from app.s3_helpers import import_remote_image_to_s3, larger_google_photo
 from uuid import uuid4
 import requests
 
 auth_routes = Blueprint('auth', __name__)
 
+def _needs_profile_photo(user: User) -> bool:
+    """True when the user has no photo or is still hotlinking Google's copy.
+    A photo they uploaded themselves is never replaced."""
+    return not user.profile_img or "googleusercontent.com" in user.profile_img
 
 def _assign_household_color(user: User, household_id: int):
     """Call whenever a user's household_id is being set -- first join, or
@@ -61,11 +66,14 @@ def google_login():
                 first_name=google_user.get('given_name', ''),
                 last_name=google_user.get('family_name', ''),
                 email=email,
-                profile_img=google_user.get("picture", ""),
                 timezone="America/Los_Angeles",
                 google_id=sub,
             )
             db.session.add(user)
+
+    picture = google_user.get("picture")
+    if picture and _needs_profile_photo(user):
+        user.profile_img = import_remote_image_to_s3(larger_google_photo(picture)) or picture
 
     if invite_code and not user.household_id:
         household = Household.query.filter_by(invite_code=invite_code).first()

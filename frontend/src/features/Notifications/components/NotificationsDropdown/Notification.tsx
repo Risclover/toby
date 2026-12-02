@@ -48,18 +48,18 @@ export const Notification = ({ notification }: Props) => {
                                 .format("dddd, MMMM D, YYYY [at] h:mm:ss A z")
                         }
                         withArrow>
-                        <Text mt=".25rem" w="fit-content" size="13px" c="dimmed" fw={400} ff="var(--font-family-main)">
+                        <Text w="fit-content" size="13px" c="dimmed" fw={400} ff="var(--font-family-main)">
                             <span className="notification--timestamp">
                                 {formatTimeAgo(notification.createdAt)}
                             </span>
-                            <span className="notification--timestamp-dot">
-                                •
-                            </span>
-                            <span className="notification--category">
-                                {getNotificationCategoryLabel(notification)}
-                            </span>
                         </Text>
                     </Tooltip>
+                    <Text w="fit-content" size="13px" c="dimmed" fw={400} ff="var(--font-family-main)">
+                        •
+                    </Text>
+                    <Text w="fit-content" size="13px" c="dimmed" fw={400} ff="var(--font-family-main)">
+                        {getNotificationCategoryLabel(notification)}
+                    </Text>
                 </div>
             </div>
         </div>

@@ -2,6 +2,9 @@ import os
 import uuid
 import mimetypes
 import boto3
+import io
+import re
+import requests
 from botocore.exceptions import BotoCoreError, ClientError
 
 # ---- Config ----
@@ -9,6 +12,7 @@ BUCKET_NAME = os.environ.get("S3_BUCKET")
 S3_KEY = os.environ.get("S3_KEY")
 S3_SECRET = os.environ.get("S3_SECRET")
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5MB
+GOOGLE_PHOTO_SIZE = re.compile(r"=s\d+(-c)?$")
 
 # Public URL base (virtual-hosted–style)
 S3_LOCATION = f"https://{BUCKET_NAME}.s3.amazonaws.com/"
@@ -80,3 +84,37 @@ def upload_file_to_s3(file, acl: str = "public-read") -> dict:
         return {"errors": str(e)}
 
     return {"url": f"{S3_LOCATION}{file.filename}"}
+
+def import_remote_image_to_s3(url: str, timeout: int = 5) -> str | None:
+    """Copy an image from a URL into the bucket and return its S3 URL.
+
+    Returns None on any failure (network, not an image, too big, S3 error),
+    so callers can keep the original URL as a fallback.
+    """
+    try:
+        response = requests.get(url, timeout=timeout, stream=True)
+        response.raise_for_status()
+        content_type = response.headers.get("Content-Type", "").split(";")[0]
+        if not content_type.startswith("image/"):
+            return None
+        data = response.raw.read(MAX_FILE_SIZE + 1, decode_content=True)
+        if len(data) > MAX_FILE_SIZE:
+            return None
+    except requests.RequestException:
+        return None
+
+    ext = mimetypes.guess_extension(content_type) or ".jpg"
+    key = f"{uuid.uuid4().hex}{ext}"
+    try:
+        s3.upload_fileobj(
+            io.BytesIO(data), BUCKET_NAME, key,
+            ExtraArgs={"ACL": "public-read", "ContentType": content_type},
+        )
+    except (BotoCoreError, ClientError):
+        return None
+    return f"{S3_LOCATION}{key}"
+
+
+def larger_google_photo(url: str, size: int = 256) -> str:
+    """Google photo URLs end in "=s96-c" (96px). Ask for a sharper copy."""
+    return GOOGLE_PHOTO_SIZE.sub(f"=s{size}-c", url)
